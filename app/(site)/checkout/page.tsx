@@ -12,7 +12,7 @@ import { ShoppingBag, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { getYandexAttribution } from "@/lib/analytics/yandexAttribution";
 
-const PICKUP_ADDRESS = "Москва, Митинская 10, корп. 1 (м. Волоколамская)";
+const PICKUP_ADDRESS = "Москва, Пятницкое шоссе, д. 18, Митинский радиорынок, 1-й вход, павильон №478 («Город Игр»)";
 
 interface CheckoutFormData {
   name: string;

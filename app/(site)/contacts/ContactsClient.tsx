@@ -33,7 +33,7 @@ export default function ContactsClient({ data }: { data: ContactsData }) {
     { icon: Phone, label: "Позвонить", value: phone, sub: `Ежедневно ${hours}`, href: phoneHref, dark: true },
     { icon: MessageCircle, label: "Написать в MAX", value: "Ответим в течение 15 минут", sub: "В рабочее время", href: maxHref },
     { icon: Mail, label: "Email", value: email, sub: "Ответим в течение 2 часов", href: `mailto:${email}` },
-    { icon: MapPin, label: "Шоурум", value: address, sub: "м. Митино, 5 минут пешком", href: CONTACTS.yandexMapsUrl },
+    { icon: MapPin, label: "Шоурум", value: address, sub: CONTACTS.pickupRoute, href: CONTACTS.yandexMapsUrl },
   ];
 
   const requisites = [
@@ -44,7 +44,7 @@ export default function ContactsClient({ data }: { data: ContactsData }) {
     { label: "Адрес", value: data.legal_address ?? "125368, Россия, г. Москва" },
   ];
 
-  const partnerPhone = data.partner_phone ?? "8 (926) 676-34-88";
+  const partnerPhone = data.partner_phone ?? "8 (926) 484-63-03";
   const partnerEmail = data.partner_email ?? CONTACTS.email;
 
   return (
@@ -88,7 +88,7 @@ export default function ContactsClient({ data }: { data: ContactsData }) {
               title: "Как добраться до шоурума",
               content: (
                 <p>
-                  {address}, рядом с м. Митино (около 5 минут пешком). Работаем ежедневно {hours}.{" "}
+                  {address}. {CONTACTS.pickupRoute} Работаем ежедневно {hours}.{" "}
                   <a href={CONTACTS.yandexMapsUrl} target="_blank" rel="noopener noreferrer" className="text-black underline underline-offset-4">
                     Открыть на карте
                   </a>

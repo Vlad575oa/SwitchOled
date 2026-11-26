@@ -109,8 +109,8 @@ const organizationSchema = {
         "addressCountry": "RU",
       },
       "sameAs": [
-        "https://t.me/+79266763488",
-        "https://wa.me/79266763488",
+        "https://t.me/+79264846303",
+        "https://wa.me/79264846303",
         CONTACTS.yandexBusinessUrl,
         CONTACTS.twoGisUrl,
       ],

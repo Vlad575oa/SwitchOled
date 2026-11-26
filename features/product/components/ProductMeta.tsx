@@ -41,7 +41,7 @@ export function ProductMeta({ productId, fallbackHref = "/catalog/all" }: Produc
   }, []);
 
   const telegramShareUrl = useMemo(() => {
-    if (!currentUrl) return "https://t.me/+79266763488";
+    if (!currentUrl) return "https://t.me/+79264846303";
     return `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}`;
   }, [currentUrl]);
 
@@ -120,7 +120,7 @@ export function ProductMeta({ productId, fallbackHref = "/catalog/all" }: Produc
             </a>
 
             <a
-              href="tel:+79266763488"
+              href="tel:+79264846303"
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-neutral-50 text-neutral-600"
               onClick={() => setShareOpen(false)}
             >

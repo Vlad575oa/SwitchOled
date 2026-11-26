@@ -147,7 +147,7 @@ const SECTIONS = [
         label: "📍 Самовывоз",
         fields: [
           { key: "show_pickup", label: "Показывать блок", type: "checkbox" },
-          { key: "pickup_address", label: "Адрес / метро (напр. «Москва, м. Митино»)", type: "input" },
+          { key: "pickup_address", label: "Адрес / метро (напр. «Москва, Пятницкое шоссе, д. 18»)", type: "input" },
           { key: "pickup_time", label: "Срок готовности", type: "input" },
           { key: "pickup_hours", label: "Часы работы шоурума", type: "input" },
           { key: "pickup_desc", label: "Описание", type: "textarea" },
@@ -192,7 +192,7 @@ const SECTIONS = [
         key: "contacts_main",
         label: "📞 Основные контакты",
         fields: [
-          { key: "phone", label: "Телефон (напр. «7(926)676-34-88»)", type: "input" },
+          { key: "phone", label: "Телефон (напр. «7(926)484-63-03»)", type: "input" },
           { key: "email", label: "Email", type: "input" },
           { key: "address", label: "Адрес шоурума (отображается в карточке «Шоурум»)", type: "input" },
         ],
@@ -201,7 +201,7 @@ const SECTIONS = [
         key: "contacts_social",
         label: "🔗 Мессенджеры и соцсети",
         fields: [
-          { key: "telegram", label: "Telegram URL (напр. «https://t.me/+79266763488»)", type: "input" },
+          { key: "telegram", label: "Telegram URL (напр. «https://t.me/+79264846303»)", type: "input" },
           { key: "whatsapp", label: "WhatsApp URL", type: "input" },
           { key: "vk", label: "ВКонтакте URL", type: "input" },
         ],
