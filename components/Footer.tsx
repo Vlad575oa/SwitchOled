@@ -65,7 +65,6 @@ export const Footer = ({ workingHours = "09:00 — 21:00", currentYear }: Footer
                         </p>
                         <div className="mt-6 space-y-1 text-[15px] text-white/55">
                             <a href={`tel:${CONTACTS.phoneHref}`} className="block text-white hover:text-white/70 transition-colors">{CONTACTS.phoneDisplay}</a>
-                            <a href={`mailto:${CONTACTS.email}`} className="block hover:text-white transition-colors">{CONTACTS.email}</a>
                             <p>{CONTACTS.address} · {workingHours}</p>
                         </div>
 

@@ -84,7 +84,6 @@ const ABOUT_GROUPS = [
       { key: "cta_title", label: "Заголовок CTA", type: "input" },
       { key: "cta_subtitle", label: "Подзаголовок CTA", type: "textarea" },
       { key: "cta_phone", label: "Телефон (отображается в CTA)", type: "input" },
-      { key: "cta_email", label: "Email (отображается в CTA)", type: "input" },
     ],
   },
 ];
@@ -193,7 +192,6 @@ const SECTIONS = [
         label: "📞 Основные контакты",
         fields: [
           { key: "phone", label: "Телефон (напр. «7(926)484-63-03»)", type: "input" },
-          { key: "email", label: "Email", type: "input" },
           { key: "address", label: "Адрес шоурума (отображается в карточке «Шоурум»)", type: "input" },
         ],
       },
@@ -229,7 +227,6 @@ const SECTIONS = [
         label: "🤝 По вопросам сотрудничества",
         fields: [
           { key: "partner_phone", label: "Телефон для партнёров", type: "input" },
-          { key: "partner_email", label: "Email для партнёров", type: "input" },
         ],
       },
     ],
@@ -272,7 +269,6 @@ const SECTIONS = [
         label: "📬 Контакты для гарантийных случаев",
         fields: [
           { key: "telegram", label: "Telegram URL", type: "input" },
-          { key: "email", label: "Email", type: "input" },
         ],
       },
     ],

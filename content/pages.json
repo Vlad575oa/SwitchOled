@@ -39,8 +39,7 @@
     "values_4_desc": "Наши эксперты на связи в MAX и по телефону. У нас есть свой сервисный центр — единственный в городе, который специализируется на Nintendo.",
     "cta_title": "Готовы к новой главе?",
     "cta_subtitle": "Загляните в каталог или свяжитесь с нашими экспертами — мы поможем сделать правильный выбор.",
-    "cta_phone": "7(926)484-63-03",
-    "cta_email": "info@switcholed.ru"
+    "cta_phone": "7(926)484-63-03"
   },
   "delivery": {
     "title": "Доставка и оплата",
@@ -81,7 +80,6 @@
   },
   "contacts": {
     "phone": "7(926)484-63-03",
-    "email": "info@switcholed.ru",
     "address": "Москва, Пятницкое шоссе, д. 18, Митинский радиорынок, 1-й вход, павильон №478 («Город Игр»)",
     "schedule": "Пн–Вс: 09:00 – 21:00",
     "telegram": "https://max.ru/u/f9LHodD0cOJQaSenuFWGazoHqG8RNEoO3xSyNKPTXj1s3tyqlHkFoF5UzUo",
@@ -93,8 +91,7 @@
     "inn": "773370847288",
     "ogrnip": "323774600158589",
     "legal_address": "125368, Россия, г. Москва",
-    "partner_phone": "8 (926) 484-63-03",
-    "partner_email": "info@switcholed.ru"
+    "partner_phone": "8 (926) 484-63-03"
   },
   "warranty": {
     "title": "Гарантия и возврат",
@@ -105,8 +102,7 @@
     "accessories_desc": "Контроллеры, зарядные станции, чехлы. При производственном дефекте — замена в течение 7 рабочих дней.",
     "return_period": "14 дней",
     "return_text": "Товар надлежащего качества принимается к возврату в течение 14 дней при сохранении товарного вида и оригинальной упаковки (ФЗ «О защите прав потребителей»). Технически сложные товары (консоли) надлежащего качества после активации возврату не подлежат — но мы всегда идём навстречу и найдём решение.",
-    "telegram": "https://max.ru/u/f9LHodD0cOJQaSenuFWGazoHqG8RNEoO3xSyNKPTXj1s3tyqlHkFoF5UzUo",
-    "email": "info@switcholed.ru"
+    "telegram": "https://max.ru/u/f9LHodD0cOJQaSenuFWGazoHqG8RNEoO3xSyNKPTXj1s3tyqlHkFoF5UzUo"
   },
   "home": {
     "quick_filter_slugs": [

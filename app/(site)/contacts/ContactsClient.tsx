@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { MessageCircle, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { CONTACTS } from "@/lib/constants/contacts";
 import { SupportChat } from "@/components/SupportChat";
 import { InfoPageShell, InfoHero, Section } from "@/components/info/InfoKit";
@@ -8,7 +8,6 @@ import { Accordion } from "@/components/info/Accordion";
 
 interface ContactsData {
   phone?: string;
-  email?: string;
   address?: string;
   telegram?: string;
   hours_weekdays?: string;
@@ -18,12 +17,10 @@ interface ContactsData {
   ogrnip?: string;
   legal_address?: string;
   partner_phone?: string;
-  partner_email?: string;
 }
 
 export default function ContactsClient({ data }: { data: ContactsData }) {
   const phone = data.phone ?? CONTACTS.phoneDisplay;
-  const email = data.email ?? CONTACTS.email;
   const address = data.address ?? CONTACTS.address;
   const maxHref = data.telegram ?? "https://max.ru/u/f9LHodD0cOJQaSenuFWGazoHqG8RNEoO3xSyNKPTXj1s3tyqlHkFoF5UzUo";
   const phoneHref = `tel:+${phone.replace(/\D/g, "")}`;
@@ -32,7 +29,6 @@ export default function ContactsClient({ data }: { data: ContactsData }) {
   const channels = [
     { icon: Phone, label: "Позвонить", value: phone, sub: `Ежедневно ${hours}`, href: phoneHref, dark: true },
     { icon: MessageCircle, label: "Написать в MAX", value: "Ответим в течение 15 минут", sub: "В рабочее время", href: maxHref },
-    { icon: Mail, label: "Email", value: email, sub: "Ответим в течение 2 часов", href: `mailto:${email}` },
     { icon: MapPin, label: "Шоурум", value: address, sub: CONTACTS.pickupRoute, href: CONTACTS.yandexMapsUrl },
   ];
 
@@ -45,7 +41,6 @@ export default function ContactsClient({ data }: { data: ContactsData }) {
   ];
 
   const partnerPhone = data.partner_phone ?? "8 (926) 484-63-03";
-  const partnerEmail = data.partner_email ?? CONTACTS.email;
 
   return (
     <InfoPageShell>
@@ -56,7 +51,7 @@ export default function ContactsClient({ data }: { data: ContactsData }) {
       />
 
       <Section>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {channels.map(({ icon: Icon, label, value, sub, href, dark }) => (
             <a
               key={label}
@@ -114,8 +109,6 @@ export default function ContactsClient({ data }: { data: ContactsData }) {
                 <p>
                   По вопросам партнёрства и оптовых поставок:{" "}
                   <a href={`tel:+${partnerPhone.replace(/\D/g, "")}`} className="text-black underline underline-offset-4">{partnerPhone}</a>
-                  {" · "}
-                  <a href={`mailto:${partnerEmail}`} className="text-black underline underline-offset-4">{partnerEmail}</a>
                 </p>
               ),
             },

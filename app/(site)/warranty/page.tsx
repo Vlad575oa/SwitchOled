@@ -33,7 +33,6 @@ export default async function WarrantyPage() {
   const warrantyPeriod = d.warranty_period ?? "12 месяцев";
   const accessoriesPeriod = d.accessories_period ?? "6 месяцев";
   const returnPeriod = d.return_period ?? "14 дней";
-  const email = d.email ?? CONTACTS.email;
 
   return (
     <InfoPageShell>
@@ -69,7 +68,7 @@ export default async function WarrantyPage() {
       <Section title="Что делать, если консоль сломалась">
         <Steps
           items={[
-            { title: "Напишите нам", text: `В чат на сайте, по телефону или на ${email}. Укажите номер заказа.` },
+            { title: "Напишите нам", text: `В чат на сайте или по телефону. Укажите номер заказа.` },
             { title: "Покажите проблему", text: "Пришлите фото или короткое видео — так мы быстрее поймём, в чём дело." },
             { title: "Передайте консоль", text: "Привезите в шоурум или отправьте нам — подскажем, как удобнее." },
             { title: "Починим или заменим", text: "Диагностика — 3–5 рабочих дней, ремонт или замена — до 14 дней." },
