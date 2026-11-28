@@ -3,10 +3,8 @@
 import { ReactNode } from "react";
 
 const MAX_WEB_URL = "https://max.ru/u/f9LHodD0cOJQaSenuFWGazoHqG8RNEoO3xSyNKPTXj1s3tyqlHkFoF5UzUo";
-// maxim:// — официальная URI-схема приложения MAX (бывший ICQ New)
-const MAX_DEEPLINK_ANDROID = "maxim://u/f9LHodD0cOJQaSenuFWGazoHqG8RNEoO3xSyNKPTXj1s3tyqlHkFoF5UzUo";
-// На iOS MAX регистрирует схему max://
-const MAX_DEEPLINK_IOS = "max://u/f9LHodD0cOJQaSenuFWGazoHqG8RNEoO3xSyNKPTXj1s3tyqlHkFoF5UzUo";
+// Такую же ссылку использует кнопка «Отправить сообщение» на max.ru/u/… (iOS и Android)
+const MAX_DEEPLINK = "max://max.ru/u/f9LHodD0cOJQaSenuFWGazoHqG8RNEoO3xSyNKPTXj1s3tyqlHkFoF5UzUo";
 
 interface MaxContactLinkProps {
   children: ReactNode;
@@ -24,8 +22,7 @@ export function MaxContactLink({ children, className, title }: MaxContactLinkPro
 
     e.preventDefault();
 
-    const deeplink = isIOS ? MAX_DEEPLINK_IOS : MAX_DEEPLINK_ANDROID;
-    window.location.href = deeplink;
+    window.location.href = MAX_DEEPLINK;
 
     // Если приложение не открылось — открываем веб через 1.5 сек
     setTimeout(() => {

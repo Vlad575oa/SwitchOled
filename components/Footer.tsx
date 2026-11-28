@@ -51,7 +51,7 @@ const LEGAL = [
     { name: "Согласие на обработку ПД", href: "/legal/personal-data" },
 ];
 
-const messengerCls = "inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-white/10 text-white text-[15px] font-medium hover:bg-white/20 transition-colors";
+const messengerCls = "inline-flex items-center justify-center min-w-11 h-11 px-4 rounded-lg bg-white/10 text-white text-[15px] font-medium hover:bg-white/20 transition-colors";
 
 export const Footer = ({ workingHours = "09:00 — 21:00", currentYear }: FooterProps) => {
     return (
@@ -59,14 +59,14 @@ export const Footer = ({ workingHours = "09:00 — 21:00", currentYear }: Footer
             <div className="rounded-3xl bg-[#0f0f10] text-white px-8 sm:px-12 lg:px-20 py-14 lg:py-20">
                 {/* Messengers */}
                 <div className="mb-12 lg:mb-16 flex flex-wrap gap-2">
-                    <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className={messengerCls}>
-                        <Image src="/icons/telegram-svgrepo-com.svg" alt="" width={20} height={20} /> Telegram
+                    <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className={messengerCls}>
+                        TG
                     </a>
-                    <a href={CONTACTS.whatsappUrl} target="_blank" rel="noopener noreferrer" className={messengerCls}>
-                        <Image src="/icons/whatsapp-svgrepo-com.svg" alt="" width={20} height={20} /> WhatsApp
+                    <a href={CONTACTS.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={messengerCls}>
+                        WA
                     </a>
                     <MaxContactLink className={messengerCls} title="MAX">
-                        <Image src="/icons/logotip-messendzhera-max.svg" alt="" width={20} height={20} className="rounded-full" /> MAX
+                        <Image src="/icons/logotip-messendzhera-max.svg" alt="MAX" width={22} height={22} className="rounded-full" />
                     </MaxContactLink>
                 </div>
 

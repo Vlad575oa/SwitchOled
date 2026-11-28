@@ -174,6 +174,9 @@ export const Header = () => {
               )}
             </div>
           )}
+          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="sm:hidden text-[15px] font-medium text-black">
+            TG
+          </a>
           <button type="button" onClick={() => setMenuOpen(true)} className="lg:hidden text-[15px] font-medium text-black">
             Меню
           </button>
