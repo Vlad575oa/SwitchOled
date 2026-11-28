@@ -1,7 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { CONTACTS } from "@/lib/constants/contacts";
 import { PWAInstallButton } from "./PWAInstallButton";
+import { MaxContactLink } from "./MaxContactLink";
 
 interface FooterProps {
     workingHours?: string;
@@ -49,10 +51,25 @@ const LEGAL = [
     { name: "Согласие на обработку ПД", href: "/legal/personal-data" },
 ];
 
+const messengerCls = "inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-white/10 text-white text-[15px] font-medium hover:bg-white/20 transition-colors";
+
 export const Footer = ({ workingHours = "09:00 — 21:00", currentYear }: FooterProps) => {
     return (
         <footer className="px-3 pb-28 lg:pb-3 pt-3">
             <div className="rounded-3xl bg-[#0f0f10] text-white px-8 sm:px-12 lg:px-20 py-14 lg:py-20">
+                {/* Messengers */}
+                <div className="mb-12 lg:mb-16 flex flex-wrap gap-2">
+                    <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" className={messengerCls}>
+                        <Image src="/icons/telegram-svgrepo-com.svg" alt="" width={20} height={20} /> Telegram
+                    </a>
+                    <a href={CONTACTS.whatsappUrl} target="_blank" rel="noopener noreferrer" className={messengerCls}>
+                        <Image src="/icons/whatsapp-svgrepo-com.svg" alt="" width={20} height={20} /> WhatsApp
+                    </a>
+                    <MaxContactLink className={messengerCls} title="MAX">
+                        <Image src="/icons/logotip-messendzhera-max.svg" alt="" width={20} height={20} className="rounded-full" /> MAX
+                    </MaxContactLink>
+                </div>
+
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-14 lg:gap-24">
                     {/* Brand: last on mobile, first on desktop */}
                     <div className="order-2 lg:order-1 flex flex-col">
@@ -66,6 +83,7 @@ export const Footer = ({ workingHours = "09:00 — 21:00", currentYear }: Footer
                         <div className="mt-6 space-y-1 text-[15px] text-white/55">
                             <a href={`tel:${CONTACTS.phoneHref}`} className="block text-white hover:text-white/70 transition-colors">{CONTACTS.phoneDisplay}</a>
                             <p>{CONTACTS.address} · {workingHours}</p>
+                            <p>{CONTACTS.pickupDirections}</p>
                         </div>
 
                         <div className="mt-10 lg:mt-auto lg:pt-16">

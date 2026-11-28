@@ -5,6 +5,7 @@ import { useWishlistStore } from "@/features/product/store/useWishlistStore";
 import { useCompareStore } from "@/features/product/store/useCompareStore";
 import { ShoppingCart, Search as SearchIcon, Heart, Phone, Plus, X, User } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -149,6 +150,9 @@ export const Header = () => {
           <a href={`tel:${CONTACTS.phoneHref}`} aria-label="Позвонить" className="hidden sm:inline xl:hidden text-black">
             <Phone size={17} />
           </a>
+          <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="hidden sm:inline-flex shrink-0 hover:opacity-70 transition-opacity">
+            <Image src="/icons/telegram-svgrepo-com.svg" alt="" width={20} height={20} />
+          </a>
           <Link href="/wishlist" className="hidden sm:inline-flex items-center gap-1 text-[15px] font-medium text-black hover:text-black/60 transition-colors" aria-label="Избранное">
             <Heart size={18} />({mounted ? wishlistCount : 0})
           </Link>
@@ -207,10 +211,15 @@ export const Header = () => {
             ))}
           </nav>
           <div className="px-5 pb-[max(20px,env(safe-area-inset-bottom))] space-y-3">
-            <a href={`tel:${CONTACTS.phoneHref}`} className="flex items-center justify-center h-12 rounded-xl bg-black text-white text-[16px] font-semibold">
-              {CONTACTS.phoneDisplay}
-            </a>
-            <p className="text-center text-[13px] text-black/50">{CONTACTS.address}</p>
+            <div className="flex gap-2">
+              <a href={`tel:${CONTACTS.phoneHref}`} className="flex-1 flex items-center justify-center h-12 rounded-xl bg-black text-white text-[16px] font-semibold">
+                {CONTACTS.phoneDisplay}
+              </a>
+              <a href={CONTACTS.telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="flex items-center justify-center w-12 h-12 rounded-xl border border-black/10">
+                <Image src="/icons/telegram-svgrepo-com.svg" alt="" width={24} height={24} />
+              </a>
+            </div>
+            <p className="text-center text-[13px] text-black/50">{CONTACTS.address}. {CONTACTS.pickupDirections}</p>
           </div>
         </div>,
         document.body

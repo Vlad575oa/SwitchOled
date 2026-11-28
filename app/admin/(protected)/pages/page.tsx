@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PopularPicker } from "./PopularPicker";
-import { Save, Layers, Phone, Truck, ShieldCheck, Info, ChevronDown, Home } from "lucide-react";
+import { Save, Layers, Phone, Truck, ShieldCheck, Info, ChevronDown, Home, ShoppingBag } from "lucide-react";
 import { ALL_QUICK_LINKS } from "@/lib/constants/quickLinks";
 
 const inputCls = "w-full px-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm font-bold text-[#111111] placeholder:text-neutral-300 outline-none focus:bg-white focus:border-primary/30 transition-all";
@@ -181,6 +181,22 @@ const SECTIONS = [
     ],
   },
   {
+    key: "product",
+    label: "Карточка товара",
+    icon: ShoppingBag,
+    previewUrl: "/catalog",
+    isAbout: false,
+    groups: [
+      {
+        key: "product_buttons",
+        label: "🛒 Кнопки заказа",
+        fields: [
+          { key: "show_avito", label: "Показывать кнопку «Заказать через Авито»", type: "checkbox", default: "false" },
+        ],
+      },
+    ],
+  },
+  {
     key: "contacts",
     label: "Контакты",
     icon: Phone,
@@ -342,14 +358,14 @@ export default function PagesPage() {
 
   const section = SECTIONS.find((s) => s.key === activeSection)!;
 
-  const renderField = (sectionKey: string, field: { key: string; label: string; type: string }) => (
+  const renderField = (sectionKey: string, field: { key: string; label: string; type: string; default?: string }) => (
     <div key={field.key}>
       {field.type === "checkbox" ? (
         <label className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3 cursor-pointer">
           <input
             type="checkbox"
             className="h-4 w-4 accent-[#e60012]"
-            checked={(data[sectionKey]?.[field.key] ?? "true") === "true"}
+            checked={(data[sectionKey]?.[field.key] ?? field.default ?? "true") === "true"}
             onChange={(e) => setField(sectionKey, field.key, String(e.target.checked))}
           />
           <span className="text-sm font-semibold text-[#111111]">{field.label}</span>

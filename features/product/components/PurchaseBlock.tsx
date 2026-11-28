@@ -8,8 +8,6 @@ import { useMemo, useState, type ReactNode } from "react";
 import type { ProductVariantOption } from "@/lib/queries";
 import { useSelectedVariantStore } from "@/features/product/store/useSelectedVariantStore";
 import { QuickOrderModal } from "@/features/product/components/QuickOrderModal";
-import { getAvitoUrl } from "@/lib/avitoLinks";
-import { readAvitoUrl } from "@/lib/productAttributes";
 import { CONTACTS } from "@/lib/constants/contacts";
 
 interface PurchaseBlockProps {
@@ -24,7 +22,7 @@ interface PurchaseBlockProps {
     inStock: boolean;
     brand?: string | null;
     images: string[];
-    attributes?: unknown;
+    avitoUrl?: string | null;
   };
   variants?: ProductVariantOption[];
   categorySlug?: string;
@@ -85,7 +83,7 @@ export function PurchaseBlock({ product, variants = [], categorySlug, excerpt }:
           memory: null,
           color: null,
           colorHex: null,
-          avitoUrl: readAvitoUrl(product.attributes),
+          avitoUrl: product.avitoUrl ?? null,
         },
       ];
     }
@@ -144,7 +142,7 @@ export function PurchaseBlock({ product, variants = [], categorySlug, excerpt }:
     }
   };
 
-  const avitoUrl = selectedVariant.avitoUrl ?? getAvitoUrl(selectedVariant.slug);
+  const avitoUrl = selectedVariant.avitoUrl;
 
   const onMemoryChange = (memory: string) => {
     const next = pickBestMatch(variantItems, memory, selectedVariant.color);

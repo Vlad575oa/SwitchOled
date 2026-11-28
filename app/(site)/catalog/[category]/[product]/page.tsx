@@ -17,6 +17,9 @@ import { brandedTitle, buildProductMetaDescription, resolveProductMetaTitle, str
 import { getCatalogSmartFilter } from "@/lib/catalogSmartFilters";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import { PageViewTracker } from "@/components/PageViewTracker";
+import { getPageContent } from "@/lib/getPageContent";
+import { getAvitoUrl } from "@/lib/avitoLinks";
+import { publicAttributes, readAvitoUrl } from "@/lib/productAttributes";
 
 const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://switcholed.ru").replace("://www.", "://");
 
@@ -117,7 +120,18 @@ export default async function ProductPage({
   if (params.category !== product.category.slug) {
     permanentRedirect(`/catalog/${product.category.slug}/${product.slug}`);
   }
-  const variants = await getProductVariants(product.id);
+  const [allVariants, productContent] = await Promise.all([
+    getProductVariants(product.id),
+    getPageContent("product"),
+  ]);
+  // Авито-ссылки уходят в браузер только когда кнопка включена в админке
+  const showAvito = productContent.show_avito === "true";
+  const variants = allVariants.map((v) => ({
+    ...v,
+    avitoUrl: showAvito ? v.avitoUrl ?? getAvitoUrl(v.slug) : null,
+  }));
+  const { attributes: _attributes, ...purchaseProduct } = product;
+  const avitoUrl = showAvito ? readAvitoUrl(product.attributes) ?? getAvitoUrl(product.slug) : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -196,7 +210,7 @@ export default async function ProductPage({
 
               <div className="mt-3">
                 <PurchaseBlock
-                  product={product}
+                  product={{ ...purchaseProduct, avitoUrl }}
                   variants={variants}
                   categorySlug={product.category.slug}
                   excerpt={excerpt}
@@ -214,7 +228,7 @@ export default async function ProductPage({
         <div id="description" className="scroll-mt-6 max-w-[1100px]">
           <ProductTabs
             description={product.description ? sanitizeRichHtml(product.description) : null}
-            attributes={product.attributes as Record<string, string> | null}
+            attributes={publicAttributes(product.attributes as Record<string, unknown> | null)}
             productName={product.name}
           />
         </div>
@@ -225,7 +239,7 @@ export default async function ProductPage({
         </div>
 
         {/* Sticky mobile add-to-cart */}
-        <MobileStickyCart product={product} />
+        <MobileStickyCart product={purchaseProduct} />
       </main>
     </div>
   );

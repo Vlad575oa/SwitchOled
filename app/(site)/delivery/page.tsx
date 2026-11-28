@@ -31,7 +31,7 @@ export default async function DeliveryPage() {
       visible: isEnabled(d.show_pickup),
       icon: MapPin,
       title: "Самовывоз из шоурума",
-      text: d.pickup_desc ?? `Приезжайте в шоурум: ${d.pickup_address ?? CONTACTS.address}. Проверите консоль на месте.`,
+      text: d.pickup_desc ?? `Приезжайте в шоурум: ${d.pickup_address ?? CONTACTS.address}. ${CONTACTS.pickupDirections} Проверите консоль на месте.`,
       meta: `${d.pickup_time ?? "В день заказа"} · бесплатно`,
     },
     {
@@ -143,7 +143,7 @@ export default async function DeliveryPage() {
             },
             {
               title: "Когда работает шоурум?",
-              content: <p>Ежедневно с 09:00 до 20:00. Адрес: {d.pickup_address ?? CONTACTS.address}.</p>,
+              content: <p>Ежедневно с 09:00 до 20:00. Адрес: {d.pickup_address ?? CONTACTS.address}. {CONTACTS.pickupDirections}</p>,
             },
           ]}
         />

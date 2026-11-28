@@ -678,7 +678,7 @@ export const ProductForm = ({
                         placeholder="https://www.avito.ru/moskva/igry_pristavki_i_programmy/..."
                       />
                       <p className="text-[10px] text-neutral-400 font-bold mt-1">
-                        Если заполнено, в карточке появится кнопка «Заказать через Авито»
+                        Если заполнено, в карточке появится кнопка «Заказать через Авито» (когда она включена в «Страницы → Карточка товара»)
                       </p>
                     </div>
 
