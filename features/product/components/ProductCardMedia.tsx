@@ -34,7 +34,7 @@ export function ProductCardMedia({ images, name, eagerImage = false }: ProductCa
         >
           {safeImages.map((img, index) => (
             <div key={`${img}-${index}`} className="relative flex-none w-full snap-start">
-              <div className="relative aspect-[5/4] w-full overflow-hidden rounded-lg bg-neutral-50">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-neutral-50">
                 <Image
                   src={img}
                   alt={`${name} — Фото ${index + 1}`}

@@ -16,7 +16,7 @@ export interface FavoriteItem {
   badge: string | null;
 }
 
-// Horizontal rail of tall product tiles; the name sits in a notch tab cut into the tile corner.
+// Horizontal rail of product tiles: 4:3 card image on top, name and price below.
 export function FavoritesRail({ items }: { items: FavoriteItem[] }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -43,29 +43,32 @@ export function FavoritesRail({ items }: { items: FavoriteItem[] }) {
             key={item.id}
             href={item.href}
             title={item.fullName}
-            className="group relative shrink-0 snap-start w-[calc(50%-6px)] lg:w-[calc(25%-9px)] aspect-[3/4] rounded-3xl bg-surface-tile overflow-hidden"
+            className="group shrink-0 snap-start w-[calc(50%-6px)] lg:w-[calc(25%-9px)] flex flex-col rounded-3xl bg-surface-tile p-2 lg:p-3"
           >
-            <Image
-              src={item.image}
-              alt={item.fullName}
-              fill
-              sizes="(min-width: 1024px) 25vw, 50vw"
-              className="object-contain p-6 lg:p-12 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
-            />
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
+              <Image
+                src={item.image}
+                alt={item.fullName}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+            </div>
 
-            <span className="notch-tl absolute left-0 top-0 block w-full lg:w-fit lg:max-w-[88%] pl-3 lg:pl-5 pr-4 lg:pr-6 py-2.5 lg:py-3 text-[11px] lg:text-[14px] leading-snug font-medium text-black">
+            <span className="mt-2.5 lg:mt-3 px-1 lg:px-2 text-[12px] lg:text-[15px] leading-snug font-medium text-black">
               {item.name}
             </span>
 
-            {item.badge && (
-              <span className="absolute right-3 lg:right-5 bottom-3 lg:bottom-5 rounded-md bg-black px-2 lg:px-2.5 py-1 text-[11px] lg:text-[13px] font-medium text-white">
-                {item.badge}
+            <div className="mt-auto pt-2.5 lg:pt-3 px-1 lg:px-2 pb-1 flex items-center justify-between gap-2">
+              <span className="rounded-lg bg-white px-2.5 lg:px-3 py-1.5 text-[13px] lg:text-[16px] font-semibold text-black whitespace-nowrap">
+                {formatPrice(item.price)}
               </span>
-            )}
-
-            <span className="absolute left-3 lg:left-5 bottom-3 lg:bottom-5 rounded-lg bg-white px-3 py-1.5 text-[14px] lg:text-[16px] font-semibold text-black">
-              {formatPrice(item.price)}
-            </span>
+              {item.badge && (
+                <span className="rounded-md bg-black px-2 lg:px-2.5 py-1 text-[11px] lg:text-[13px] font-medium text-white whitespace-nowrap">
+                  {item.badge}
+                </span>
+              )}
+            </div>
           </Link>
         ))}
       </div>
