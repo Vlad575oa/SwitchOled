@@ -3,7 +3,7 @@
 import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useCartStore } from "@/features/cart/store/useCartStore";
-import { trackEcommercePurchase } from "@/lib/analytics/metrikaEcommerce";
+import { trackEcommercePurchase, trackMetrikaGoal } from "@/lib/analytics/metrikaEcommerce";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
@@ -16,6 +16,8 @@ function SuccessContent() {
     const orderId = searchParams.get("orderId") ?? "unknown";
 
     if (items.length > 0) {
+      // Cart is cleared below, so a page reload doesn't count the order twice
+      trackMetrikaGoal("order_success", { order_id: orderId, sum: totalPrice() / 100 });
       trackEcommercePurchase({
         orderId,
         revenue: totalPrice(),
