@@ -53,7 +53,7 @@ export function FavoritesRail({ items }: { items: FavoriteItem[] }) {
               className="object-contain p-6 lg:p-12 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
             />
 
-            <span className="notch-tl absolute left-0 top-0 block w-fit max-w-[88%] pl-3 lg:pl-5 pr-4 lg:pr-6 py-2.5 lg:py-3 text-[12px] lg:text-[14px] leading-snug font-medium text-black">
+            <span className="notch-tl absolute left-0 top-0 block w-full lg:w-fit lg:max-w-[88%] pl-3 lg:pl-5 pr-4 lg:pr-6 py-2.5 lg:py-3 text-[11px] lg:text-[14px] leading-snug font-medium text-black">
               {item.name}
             </span>
 
