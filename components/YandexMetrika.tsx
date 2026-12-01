@@ -14,7 +14,7 @@ declare global {
   }
 }
 
-const METRIKA_ID = 108974800;
+const METRIKA_ID = 114802829;
 const METRIKA_SRC = `https://mc.yandex.ru/metrika/tag.js?id=${METRIKA_ID}`;
 const AUDIT_UA_RE = /Lighthouse|HeadlessChrome|HeadlessChromium|Chrome-Lighthouse|Page Speed|PageSpeed/i;
 

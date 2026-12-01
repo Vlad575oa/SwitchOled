@@ -1,4 +1,4 @@
-const DEFAULT_COUNTER_ID = "108974800";
+const DEFAULT_COUNTER_ID = "114802829";
 const DEFAULT_TARGET = "order_paid";
 
 function csvCell(value: string | number | null | undefined) {

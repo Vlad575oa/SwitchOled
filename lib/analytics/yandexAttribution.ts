@@ -1,6 +1,6 @@
 "use client";
 
-const METRIKA_ID = 108974800;
+const METRIKA_ID = 114802829;
 const YCLID_STORAGE_KEY = "yandex-yclid";
 
 declare global {

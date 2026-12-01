@@ -2,7 +2,7 @@
 
 import { hasAnalyticsConsent } from "@/lib/analytics/cookieConsent";
 
-const METRIKA_ID = 108974800;
+const METRIKA_ID = 114802829;
 
 type AddToCartSource = "catalog_grid" | "product_page";
 
