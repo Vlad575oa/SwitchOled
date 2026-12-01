@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Trash2, Plus, Minus, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { formatPrice } from "@/lib/utils";
+import { trackMetrikaGoal } from "@/lib/analytics/metrikaEcommerce";
 
 export default function CartPage() {
   const [mounted, setMounted] = useState(false);
@@ -116,7 +117,10 @@ export default function CartPage() {
               </div>
             </div>
 
-            <Link href="/checkout">
+            <Link
+              href="/checkout"
+              onClick={() => trackMetrikaGoal("begin_checkout", { items: totalItems(), sum: totalPrice() / 100 })}
+            >
               <Button size="lg" className="w-full h-16 rounded-2xl gap-2">
                 Оформить заказ
                 <ArrowRight size={20} />

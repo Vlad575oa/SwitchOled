@@ -5,6 +5,7 @@ import { ShoppingCart, Check } from "lucide-react";
 import { useState } from "react";
 import { formatPrice } from "@/lib/utils";
 import { toast } from "sonner";
+import { trackEcommerceAddToCart } from "@/lib/analytics/metrikaEcommerce";
 
 interface MobileStickyCartProps {
   product: {
@@ -31,6 +32,7 @@ export function MobileStickyCart({ product }: MobileStickyCartProps) {
       quantity: 1,
       inStock: product.inStock !== false,
     });
+    trackEcommerceAddToCart({ id: product.id, name: product.name, price: product.price, quantity: 1 }, "product_page");
     toast.success("Добавлено в корзину", { description: product.name, duration: 2000 });
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
