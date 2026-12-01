@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { CONTACTS } from "@/lib/constants/contacts";
 import dynamic from "next/dynamic";
 
-const fontSans = Manrope({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
+// Manrope is self-hosted (variable, latin + cyrillic): next/font/google breaks the
+// build whenever Google Fonts returns a font URL without a file extension.
+const fontSans = localFont({
+  src: "./fonts/Manrope-latin-cyrillic.woff2",
+  weight: "400 700",
   variable: "--font-sans",
   display: "swap",
 });
